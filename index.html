@@ -7,9 +7,67 @@
     <title>Mini Project</title>
 </head>
 <body>
+    <div>
+        <h1>Password </h1>
+        <div>
+            <input readonly placeholder="password" class="display" data-passwordDispaly>
+            <button data-copy>
+                <span data-copyMessage></span>
+                <img src="copy.svg" alt="copy" width="23" height="23">
+
+
+            </button>
+            
+        </div>
+
+        <div class="input-container">
+        <p>password length</p>
+        <p data-length>0</p>
+        <input type="range" min="1" max="20" class="slider" step="1" data-lengthSlider>
+
+        <!-- checkboxes -->
+         <div>
+            <input type="checkbox" id="uppercase">
+            <label for="uppercase">Includes UpperCase Letters</label>
+         </div>
+         <div>
+            <input type="checkbox" id="lowercase">
+            <label for="lowercase">Includes UpperCase Letters</label>
+         </div>
+
+         <div>
+            <input type="checkbox" id="numbers">
+            <label for="numbers">Includes UpperCase Letters</label>
+         </div>
+
+         <div>
+            <input type="checkbox" id="symbols">
+            <label for="symbols">Includes UpperCase Letters</label>
+         </div>
+
+         <!-- strngthsection -->
+          <div class="strength-container">
+            <p>strength</p>
+            <div data-indicater></div>
+
+          </div>
+
+          <!-- gnereate password button -->
+
+          <button class="generateButton">Generate Password</button>
+
+
+
+
+        
+        </div>
+
+
+
+    </div>
     
 
-
+<!-- custum attribute -->
 <script src="script.js"> </script>
 </body>
 </html>
