@@ -1,6 +1,6 @@
 const inputSlider=document.querySelector("[data-lengthSlider]");
-const lengthdisplay=document.querySelector("[data]")
-const passworsdislay=document.querySelector("[data-passwordDispaly]");
+const lengthdisplay=document.querySelector("[data-length]")
+const passwordDisplay=document.querySelector("[data-passwordDisplay]");
 const copybtn=document.querySelector("[data-copy]");
 const copymsg=document.querySelector("[data-copyMessage]");
 const uppercasecheck=document.querySelector("#uppercase");
@@ -9,13 +9,15 @@ const numberscheck=document.querySelector("#numbers");
 const symbolscheck=document.querySelector("symbols");
 const indicator=document.querySelector("[ data-indicater]");
 const generateBtn=document.querySelector(".generateButton");
-const allcheckbox=document.querySelector("input[type=checkbox]");
+const allcheckbox=document.querySelectorAll("input[type=checkbox]");
 const symbols="!)*)(^&$%@#~`-=+_?/\|;:";
 
 
 let password="";
 let passwordLength=10;
-let checkcount=1;
+let checkcount=0;
+//set strength cicle ro  gray
+
 handleslider();
 
 //set password length
@@ -69,17 +71,120 @@ function calcStrength() {
 
 async function copyContent(){
     try{
-        await navigator.clipboard.writeText(passworsdislay.value);
+        await navigator.clipboard.writeText(passwordDisplay.value);
         copymsg.innerText="copied";
     }
     catch(e){
-        copymsg.classList.add("active");
+        copymsg.innerText="failed";
+        
     }
+    copymsg.classList.add("active");
     setTimeout(()=>{
 copymsg.classList.remove("active");
     },2000);
 
-}
+ }
+
+ function handleCheckBoxChange(){
+    checkcount=0;
+    allcheckbox.forEach((checkbox)=>{
+        if(checkbox.checked){
+            checkcount++;
+        }
+    });
+
+ }
+ //special condition
+ if(passwordLength<checkcount){
+    passwordLength=checkcount;
+    handleslider();//ui
+
+ }
+
+
+ allcheckbox.forEach((checkbox)=>{
+    checkbox.addEventListener('change',handleCheckBoxChange);
+    
+
+ })
+
+
+ inputSlider.addEventListener('input',(e)=>{
+    passwordLength=e.target.value;
+    handleslider();//ui ke andar ka chnge
+ })
+
+ copybtn.addEventListener('click',()=>{
+    if(passwordDisplay.value){//nonempty hai to or if passworrdl>0then do
+copyContent();
+    }
+ })
+
+ generateBtn.addEventListener('click',()=>{
+
+    //lets start the journey to find new password
+
+    //remove old password
+
+    password="";
+
+    //lets put the stuff mntioned by checkboxes
+
+    // if(uppercasecheck.checked){
+    //     password+=generateUppercaseCase();
+
+    // }
+    // if(lowercasecheck.checked){
+    //     password+=generateLowerCase();
+    // }
+    // if(symbolscheck.checked){
+    //     password+=generateSymbol();
+    // }
+    // if(numberscheck.checked){
+    //     password+=genenrateRandomNumber();
+    // }
+    
+
+    let funcarr=[];
+    if(uppercasecheck.checked)
+        funcarr.push(generateUppercaseCase);
+
+    if(lowercasecheck.checked)
+        funcarr.push(generateLowerCase)
+
+    if(symbolscheck.checked)
+        funcarr.push(generateSymbol);
+
+    if(numberscheck.checked){
+        funcarr.push(genenrateRandomNumber);
+    }
+    
+    //compulsary addition
+
+    for(let i=0;i<funcarr.length;i++){
+        password+=funcarr[i]();
+    }
+
+    //remaining addition
+
+  for(let i=0;i<passwordLength-funcarr.length;i++){
+    let randIndex=getRndInteger(0,funcarr.length);
+    password+=funcarr[randIndex]();
+  }
+  //raemaing addition done
+
+//   password=shufflePassword(Array.from(password));
+//   //show in ui
+//   passwordDisplay.value=password;//ye
+//   calcStrength();
+
+
+
+
+
+ });
+
+
 
 
 
