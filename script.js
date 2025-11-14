@@ -4,13 +4,18 @@ const passwordDisplay=document.querySelector("[data-passwordDisplay]");
 const copybtn=document.querySelector("[data-copy]");
 const copymsg=document.querySelector("[data-copyMessage]");
 const uppercasecheck=document.querySelector("#uppercase");
-const lowercasecheck=document.querySelector("#lowecase");
+const lowercasecheck=document.querySelector("#lowercase");
 const numberscheck=document.querySelector("#numbers");
-const symbolscheck=document.querySelector("symbols");
-const indicator=document.querySelector("[ data-indicater]");
+const symbolscheck=document.querySelector("#symbols");
+const indicator = document.querySelector("[data-indicator]");
 const generateBtn=document.querySelector(".generateButton");
 const allcheckbox=document.querySelectorAll("input[type=checkbox]");
-const symbols="!)*)(^&$%@#~`-=+_?/\|;:";
+const symbols='~`!@#$%^&*()_-+={[}]|:;"<,>.?/';
+
+//starting ma password kya hai
+//starting ma password length 10 man rha hu
+//starting ma uppercase checkboc ko tick krkr de rha hai
+//strting ma indicator gre
 
 
 let password="";
@@ -27,7 +32,7 @@ function handleslider(){
 
 }
 function setindicator(color){
-    indicator.style.bacgroundcolor=color;
+    indicator.style.backgroundColor = color;
 
 }
 function getRndInteger(min,max){
@@ -55,10 +60,10 @@ function calcStrength() {
     let hasNum = false;
     let hasSym = false;
 
-    if (uppercaseCheck.checked) hasUpper = true;
-    if (lowercaseCheck.checked) hasLower = true;
-    if (numbersCheck.checked) hasNum = true;
-    if (symbolsCheck.checked) hasSym = true;
+    if (uppercasecheck.checked) hasUpper = true;
+    if (lowercasecheck.checked) hasLower = true;
+    if (numberscheck.checked) hasNum = true;
+    if (symbolscheck.checked) hasSym = true;
 
     if (hasUpper && hasLower && (hasNum || hasSym) && passwordLength >= 8) {
         setindicator("#0f0");
@@ -92,14 +97,15 @@ copymsg.classList.remove("active");
             checkcount++;
         }
     });
-
- }
- //special condition
+    //special condition
  if(passwordLength<checkcount){
     passwordLength=checkcount;
     handleslider();//ui
 
  }
+
+ }
+ 
 
 
  allcheckbox.forEach((checkbox)=>{
@@ -175,8 +181,8 @@ copyContent();
 
 //   password=shufflePassword(Array.from(password));
 //   //show in ui
-//   passwordDisplay.value=password;//ye
-//   calcStrength();
+  passwordDisplay.value=password;//ye
+  calcStrength();
 
 
 
