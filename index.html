@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     
     <title>Mini Project</title>
+
 </head>
 <body>
-    <div>
+    <div class="container">
         <h1>Password </h1>
-        <div>
+        <div class="display-container">
             <input readonly placeholder="password" class="display" data-passwordDisplay>
             <button data-copy>
                 <span data-copyMessage></span>
@@ -26,7 +28,8 @@
         <input type="range" min="1" max="20" class="slider" step="1" data-lengthSlider>
 
         <!-- checkboxes -->
-         <div>
+         <!-- css lagne time dhyan 1st div uske andar input or text label ke andar -->
+         <div class="check">
             <input type="checkbox" id="uppercase">
             <label for="uppercase">Includes UpperCase Letters</label>
          </div>
@@ -48,7 +51,7 @@
          <!-- strngthsection -->
           <div class="strength-container">
             <p>strength</p>
-            <div data-indicator></div>
+            <div data-indicator class="indicator"></div>
 
           </div>
 

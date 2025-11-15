@@ -14,14 +14,14 @@ const symbols='~`!@#$%^&*()_-+={[}]|:;"<,>.?/';
 
 //starting ma password kya hai
 //starting ma password length 10 man rha hu
-//starting ma uppercase checkboc ko tick krkr de rha hai
 //strting ma indicator gre
 
 
 let password="";
 let passwordLength=10;
 let checkcount=0;
-//set strength cicle ro  gray
+//set strength cicle to  gray
+setindicator('#ccc');
 
 handleslider();
 
@@ -89,6 +89,24 @@ copymsg.classList.remove("active");
     },2000);
 
  }
+function shufflePassword(array){
+    //Fisher Yates Method
+    for (let i=array.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        //swap
+        const temp= array[i];
+        array[i]=array[j];
+        array[j]=temp;
+    }
+    let str="";
+    array.forEach((el)=>{
+        str+=el;
+        return str;
+    })
+
+}
+
+
 
  function handleCheckBoxChange(){
     checkcount=0;
@@ -128,6 +146,17 @@ copyContent();
 
  generateBtn.addEventListener('click',()=>{
 
+    if(checkcount==0)return;
+
+  
+ if(passwordLength<checkcount){
+    passwordLength=checkcount;
+    handleslider();//ui
+
+ }
+
+
+
     //lets start the journey to find new password
 
     //remove old password
@@ -151,7 +180,8 @@ copyContent();
     // }
     
 
-    let funcarr=[];
+    let funcarr=[];//array
+
     if(uppercasecheck.checked)
         funcarr.push(generateUppercaseCase);
 
@@ -177,15 +207,16 @@ copyContent();
     let randIndex=getRndInteger(0,funcarr.length);
     password+=funcarr[randIndex]();
   }
-  //raemaing addition done
 
-//   password=shufflePassword(Array.from(password));
-//   //show in ui
+  ///PASSWORD IS READY
+
+  //shuffle the password
+  password=shufflePassword(Array.from(password));//password ka array banakar
+                                                //shuffle password wale functiom
+                                                //me passkardiya
+  //show in ui
   passwordDisplay.value=password;//ye
   calcStrength();
-
-
-
 
 
  });
