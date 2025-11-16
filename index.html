@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="style.css">
     
     <title>Mini Project</title>
@@ -11,21 +13,29 @@
 <body>
     <div class="container">
         <h1>Password </h1>
+<!-- passsword container -->
         <div class="display-container">
             <input readonly placeholder="password" class="display" data-passwordDisplay>
-            <button data-copy>
-                <span data-copyMessage></span>
+            <button class="copy" data-copy>
+                <span class="toolkit" data-copyMessage></span>
                 <img src="copy.svg" alt="copy" width="23" height="23">
 
 
             </button>
             
         </div>
+ <!-- password container end -->
 
         <div class="input-container">
-        <p>password length</p>
-        <p data-length>0</p>
+
+            <div class="length-container">
+                <p>Password length</p>
+                <p data-length>0</p>
+            </div>
+            <!-- slider -->
         <input type="range" min="1" max="20" class="slider" step="1" data-lengthSlider>
+
+      
 
         <!-- checkboxes -->
          <!-- css lagne time dhyan 1st div uske andar input or text label ke andar -->
@@ -33,24 +43,24 @@
             <input type="checkbox" id="uppercase">
             <label for="uppercase">Includes UpperCase Letters</label>
          </div>
-         <div>
+         <div class="check">
             <input type="checkbox" id="lowercase">
-            <label for="lowercase">Includes UpperCase Letters</label>
+            <label for="lowercase">Includes lowerCase Letters</label>
          </div>
 
-         <div>
+         <div class="check">
             <input type="checkbox" id="numbers">
-            <label for="numbers">Includes UpperCase Letters</label>
+            <label for="numbers">Includes numbers Letters</label>
          </div>
 
-         <div>
+         <div class="check">
             <input type="checkbox" id="symbols">
-            <label for="symbols">Includes UpperCase Letters</label>
+            <label for="symbols">Includes symbols Letters</label>
          </div>
 
          <!-- strngthsection -->
           <div class="strength-container">
-            <p>strength</p>
+            <p>Strength</p>
             <div data-indicator class="indicator"></div>
 
           </div>
@@ -71,6 +81,6 @@
     
 
 <!-- custum attribute -->
-<script src="script.js"> </script>
+<script src="script.js"></script>
 </body>
 </html>

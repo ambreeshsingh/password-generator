@@ -33,13 +33,16 @@ function handleslider(){
 }
 function setindicator(color){
     indicator.style.backgroundColor = color;
+    //shadow
+    indicator.style.boxShadow = `0px 0px 12px 1px ${color}`;
+
 
 }
 function getRndInteger(min,max){
     return Math.floor(Math.random()*(max-min))+min;
 
 }
-function genenrateRandomNumber(){
+function generateRandomNumber(){
     return getRndInteger(0,9);
 }
 function generateLowerCase(){
@@ -89,21 +92,13 @@ copymsg.classList.remove("active");
     },2000);
 
  }
-function shufflePassword(array){
-    //Fisher Yates Method
-    for (let i=array.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        //swap
-        const temp= array[i];
-        array[i]=array[j];
-        array[j]=temp;
+ //shuffle password
+ function shufflePassword(array){
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
     }
-    let str="";
-    array.forEach((el)=>{
-        str+=el;
-        return str;
-    })
-
+    return array.join("");
 }
 
 
@@ -192,7 +187,7 @@ copyContent();
         funcarr.push(generateSymbol);
 
     if(numberscheck.checked){
-        funcarr.push(genenrateRandomNumber);
+        funcarr.push(generateRandomNumber);
     }
     
     //compulsary addition

@@ -86,19 +86,14 @@ h1 {
     padding-right: 3.25rem;
 }
 
-.display-container::placeholder {
-    position: absolute;
-    top: 50%;
-    left: 1.5rem;
+.display::placeholder {
     font-size: 1.5rem;
     line-height: 30px;
-    /*  */
     color: var(--vb-yellow);
     opacity: 0.65;
     text-transform: uppercase;
-    transform: translateY(-50%);
-    /*  */
 }
+
 
 .display-container button {
     position: absolute;
@@ -112,17 +107,15 @@ h1 {
 }
 .input-container{
     width:100%;
-    background:var(var(--dk-violet));
+    background:var(--dk-violet);
     border-radius: 1rem;
     padding:2rem;
-
     border-bottom: 0.35rem solid var(--lt-violet2);
 }
 
 .length-container{
     display:flex;
     justify-content: space-between;
-
     align-items:center;
 }
 
@@ -140,7 +133,7 @@ h1 {
     display:flex;
     justify-content: space-between;
     align-items: center;
-    margin-top:1.75 ;
+    margin-top:2rem ;
     margin-bottom:2rem ;
 }
 
@@ -160,7 +153,8 @@ h1 {
     padding: 1rem 0;
     background-color: var(--vb-violet);
     text-align: center;
-    border-radius:0.75;
+    /* to round the corner border-radius: 1rem;*/
+    border-radius: 1rem;
     border-bottom: 0.35rem solid var(--vb-yellow);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -176,15 +170,104 @@ h1 {
     margin:1rem 0;
     gap: 0 1rem;
 }
+/* bus uss box pe lgega css */
 .check input{
     appearance:none;
+    /* tabhi jo tum click kar rahe the to click nahi hua */
     /* default styling nahi chaiye */
     width:20px;
     height:20px;
-    height:20px;
     cursor: pointer;
-    border: 1px solid cyan;
+    border: 1px solid var(--vb-cyan);
     position: relative;
-    border: rounded;
+    /* thoda sa rounded */
+    border-radius: 0.35rem;
+    /* raltive isss leye kiya kyuki iske upar tick ayeiga */
+
+}
+/* jab checkbox tick state me hoga */
+.check input:checked{
+    background-color: var(--vb-cyan);
+}
+
+.check input:checked::before{
+    content:'✔️';
+    position: absolute;
+    color:var(--dk-text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    left:50%;
+    top:-3.5px;
+    transform: translatex(-50% ) translatey(15%);
+  
+}
+
+.check label{
+    color:var(--pl-white);
+    font-size: 1.25rem;
+
+}
+
+/* SLIDER */
+
+/* BASIC SLIDER RESET */
+.slider{
+    width: 100%;
+    margin-top: 1rem ;
+    padding-right:1rem;
+    height: 8px;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    border-radius: 10px;
+    
+    /* Remove default style */
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+
+.slider::-webkit-slider-runnable-track{
+    height: 8px;
+    background: var(--vb-violet);
+    border-radius: 10px;
+}
+
+
+.slider::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    height: 20px;
+    width: 20px;
+    background: var(--vb-yellow);
+    border-radius: 50%;
+    margin-top: -6px; /* centers the thumb */
+    cursor: pointer;
+}
+
+
+.slider::-moz-range-track{
+    height: 8px;
+    background: var(--vb-violet);
+    border-radius: 10px;
+}
+
+
+.slider::-moz-range-thumb{
+    height: 20px;
+    width: 20px;
+    background: var(--vb-yellow);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+.toolkit{
+    background-color: aqua;
+
+}
+.copy{
+    background-color: transparent;
+    border:none;
+    outline:none;
 }
 
